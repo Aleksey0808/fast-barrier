@@ -23,11 +23,10 @@ workflows:
       - name: Install npm dependencies
         script: |
           npm install
-      - name: Run Expo Prebuild
-      scripts:
-       - name: Obfuscate JS code
+      - name: Obfuscate JS code
         script: |
           node obfuscate.js
+      - name: Run Expo Prebuild
         script: |
           npx expo prebuild --platform ios
       - name: Copy entitlements files
