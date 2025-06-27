@@ -26,12 +26,12 @@ workflows:
       - name: Install Babel
         script: |
           npm install --save-dev @babel/core @babel/cli @babel/preset-env @babel/preset-react
-      - name: Obfuscate JS code
-        script: |
-          node obfuscate.js
       - name: Run Expo Prebuild
         script: |
           npx expo prebuild --platform ios
+      - name: Obfuscate JS code
+        script: |
+          node obfuscate.js
       - name: Copy entitlements files
         script: |
           echo "Copying entitlements files..."
