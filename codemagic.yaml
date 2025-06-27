@@ -26,6 +26,9 @@ workflows:
       - name: Run Expo Prebuild
         script: |
           npx expo prebuild --platform ios
+      - name: Install CLI for React Native bundle
+        script: |
+          npm install --save-dev @react-native-community/cli
       - name: Generate main.jsbundle
         script: |
           mkdir -p ios
