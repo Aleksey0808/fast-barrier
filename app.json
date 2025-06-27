@@ -1,0 +1,126 @@
+{
+  "expo": {
+    "name": "Fast Barrier",  
+    "slug": "fastbarrier",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/logoIos.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/logoDouble.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "googleServicesFile": "./app/GoogleService-Info.plist",
+      "infoPlist": {
+        "NSUserTrackingUsageDescription": "This app does not collect or share personal data. Tracking permissions may be requested by third-party libraries such as AppsFlyer or Firebase for attribution or analytics purposes.",
+        "NSLocationWhenInUseUsageDescription": "This app does not use location services, but third-party libraries like AppsFlyer or Firebase may request this permission to improve performance or functionality.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app does not access your location. Location permissions may be requested by integrated libraries (e.g., AppsFlyer) but are not used directly by this app.",
+        "SKAdNetworkItems": [
+          {
+            "SKAdNetworkIdentifier": "v9wttpbfk9.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "n38lu8286q.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "eqhxz8m8av.skadnetwork"
+          }
+        ]
+      },
+      "bundleIdentifier": "com.fastbarrier",
+      "associatedDomains": [
+        "fastbarrier.onelink.me"
+      ]
+    },
+    "android": {
+      "workflow": "managed",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logoDouble.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.fastbarrier",
+      "permissions": [
+        "com.google.android.gms.permission.AD_ID"
+      ],
+      "googleServicesFile": "./appDouble/google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/logoDouble.png"
+    },
+    "plugins": [
+      "@react-native-firebase/app",
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production"
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "This identifier will be used to deliver personalized ads to you."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static",
+            "deploymentTarget": "15.1",
+            "stripDebugSymbols": true,
+            "enableBitcode": false
+          },
+          "android": {
+            "enableProguardInReleaseBuilds": true,
+            "extraGradlePlugins": {
+              "com.google.gms.google-services": "4.4.2"
+            },
+            "extraAppGradlePlugins": [
+              "com.google.gms.google-services"
+            ],
+            "extraDependencies": [
+              "implementation platform('com.google.firebase:firebase-bom:33.3.0')",
+              "implementation 'com.google.firebase:firebase-analytics'"
+            ]
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ed7cdf9f-80ca-4199-aa74-8b77b8fed72a",
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.fastbarrier.OneSignalNotificationServiceExtension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.fastbarrier.onesignal"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "runtimeVersion": "1.0.1",
+    "updates": {
+      "requestHeaders": {
+        "expo-channel-name": "fastbarrier"
+      },
+      "url": "https://u.expo.dev/ed7cdf9f-80ca-4199-aa74-8b77b8fed72a"
+    }
+  }
+}
