@@ -23,15 +23,34 @@ workflows:
       - name: Install npm dependencies
         script: |
           npm install
-      - name: Install Babel
-        script: |
-          npm install --save-dev @babel/core @babel/cli @babel/preset-env @babel/preset-react
       - name: Run Expo Prebuild
         script: |
           npx expo prebuild --platform ios
-      - name: Obfuscate JS code
+      - name: Generate main.jsbundle
         script: |
-          node obfuscate.js
+          mkdir -p ios
+          npx react-native bundle \
+            --entry-file index.js \
+            --platform ios \
+            --dev false \
+            --bundle-output ios/main.jsbundle \
+            --assets-dest ios
+      - name: Obfuscate main.jsbundle
+        script: |
+          if [ -f ios/main.jsbundle ]; then
+            npx javascript-obfuscator ios/main.jsbundle --output ios/main.jsbundle \
+              --compact true \
+              --control-flow-flattening true \
+              --dead-code-injection true \
+              --string-array true \
+              --rotate-string-array true \
+              --string-array-encoding rc4 \
+              --string-array-threshold 0.75
+            echo "✅ Obfuscation complete!"
+          else
+            echo "❌ main.jsbundle not found!"
+            exit 1
+          fi
       - name: Copy entitlements files
         script: |
           echo "Copying entitlements files..."
