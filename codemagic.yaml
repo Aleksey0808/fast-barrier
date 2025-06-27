@@ -29,6 +29,9 @@ workflows:
       - name: Install CLI for React Native bundle
         script: |
           npm install --save-dev @react-native-community/cli
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios && pod install
       - name: Generate main.jsbundle
         script: |
           mkdir -p ios
@@ -67,9 +70,6 @@ workflows:
           PLIST=$CM_BUILD_DIR/$XCODE_SCHEME/Info.plist
           PLIST_BUDDY=/usr/libexec/PlistBuddy
           $PLIST_BUDDY -c "Add :ITSAppUsesNonExemptEncryption bool false" $PLIST
-      - name: Install CocoaPods dependencies
-        script: |
-          cd ios && pod install
       - name: Set up provisioning profiles settings on Xcode project
         script: xcode-project use-profiles
       - name: Increment build number
