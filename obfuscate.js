@@ -1,13 +1,22 @@
-// obfuscate.js
+const { execSync } = require('child_process');
 const obfuscator = require('javascript-obfuscator');
 const fs = require('fs');
 const path = require('path');
 
+// Шаг 1: Транспилируем JSX/TSX в JS
 const inputDir = path.join(__dirname, 'src');
+const transpiledDir = path.join(__dirname, 'transpiled');
 
-function obfuscateFile(filePath) {
+fs.rmSync(transpiledDir, { recursive: true, force: true });
+fs.mkdirSync(transpiledDir);
+
+console.log('🔄 Транспиляция Babel...');
+execSync(`npx babel ${inputDir} --out-dir ${transpiledDir} --extensions ".js,.jsx,.ts,.tsx"`);
+
+// Шаг 2: Обфусцируем транспилированный код
+const obfuscateFile = (filePath, relativePath) => {
   const code = fs.readFileSync(filePath, 'utf8');
-  const obfuscatedCode = obfuscator.obfuscate(code, {
+  const obfuscated = obfuscator.obfuscate(code, {
     compact: true,
     controlFlowFlattening: true,
     deadCodeInjection: true,
@@ -17,22 +26,26 @@ function obfuscateFile(filePath) {
     stringArrayThreshold: 0.75,
   }).getObfuscatedCode();
 
-  fs.writeFileSync(filePath, obfuscatedCode);
-  console.log('✅ Obfuscated:', path.relative(inputDir, filePath));
-}
+  const outputPath = path.join(inputDir, relativePath); // Перезаписываем оригинальный src
+  const outputFolder = path.dirname(outputPath);
+  fs.mkdirSync(outputFolder, { recursive: true });
+  fs.writeFileSync(outputPath, obfuscated);
+  console.log('✅ Обфусцирован:', relativePath);
+};
 
-function walkDir(currentPath) {
-  const files = fs.readdirSync(currentPath);
+const walkDir = (dir, callback, relativeRoot = '') => {
+  const files = fs.readdirSync(dir);
   for (const file of files) {
-    const fullPath = path.join(currentPath, file);
+    const fullPath = path.join(dir, file);
+    const relPath = path.join(relativeRoot, file);
     const stat = fs.statSync(fullPath);
     if (stat.isDirectory()) {
-      walkDir(fullPath);
-    } else if (/\.(js|ts)$/.test(file)) {
-      obfuscateFile(fullPath);
+      walkDir(fullPath, callback, relPath);
+    } else if (/\.js$/.test(file)) {
+      callback(fullPath, relPath);
     }
   }
-}
+};
 
-walkDir(inputDir);
-console.log('🎉 Obfuscation complete. Files rewritten to src/');
+walkDir(transpiledDir, obfuscateFile);
+console.log('🎉 Обфускация завершена');
